@@ -1,0 +1,3 @@
+#Words for Python hangman game
+
+words = ( "Pizza", "Burger", "Pasta", "Sandwich", "Noodles", "Rice", "Soup", "Salad", "Dumplings", "Curry", "Steak", "Fried Chicken", "Sushi", "Tacos", "Hotdog", "Pancakes", "Ice Cream", "Bread", "Cheese", "Chowmein", "Dog", "Cat", "Elephant", "Lion", "Tiger", "Horse", "Monkey", "Zebra", "Rabbit", "Kangaroo", "Giraffe", "Panda", "Bear", "Wolf", "Fox", "Deer", "Sheep", "Goat", "Crocodile", "Leopard", "Apple", "Banana", "Mango", "Orange", "Grapes", "Pineapple", "Watermelon", "Papaya", "Strawberry", "Kiwi", "Guava", "Peach", "Plum", "Lychee", "Dragonfruit", "Blueberry", "Cherry", "Pomegranate", "Coconut", "Avocado")

@@ -1,0 +1,9 @@
+==================================================
+Username: Ujwal
+Order Date: 2025-03-16 14:27:08
+Food: Cheeseburger, Quantity: 2
+Food: French Fries, Quantity: 1
+Food: Hot Dog, Quantity: 1
+Total: Rs. 29
+Status: Completed
+==================================================

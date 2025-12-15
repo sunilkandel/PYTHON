@@ -1,0 +1,3 @@
+Ujwal,12345678,Customer
+Rupesh,12345678,Customer
+Sunil Kandel,123456789,Customer

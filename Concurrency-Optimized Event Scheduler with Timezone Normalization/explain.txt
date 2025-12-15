@@ -1,0 +1,162 @@
+# 1. Imports
+# python
+# Copy
+# Edit
+# import threading
+# from datetime import datetime, timedelta
+# from zoneinfo import ZoneInfo
+# from bisect import insort
+# from typing import List, Optional, Dict
+# threading: Enables thread-safe data access using locks.
+
+# datetime, timedelta: Used for working with timestamps and durations.
+
+# ZoneInfo: Standard library timezone handling (introduced in Python 3.9).
+
+# bisect.insort: Inserts elements into a sorted list while keeping it sorted (used for efficient event storage).
+
+# typing: Provides type hints for better clarity and static analysis.
+
+# 🔹2. Custom Exception
+# class OverlapError(Exception):
+#     pass
+# We define a custom exception to raise when two events for the same user overlap in time.
+
+# 🔹3. Event Class
+# class Event:
+# 📌 Purpose:
+# Represents a single scheduled event. This class:
+
+# Normalizes time to UTC
+
+# Validates start and end times
+
+# Supports recurrence
+
+# __init__ Method
+# def __init__(self, user: str, start: datetime, end: datetime, recurrence: Optional[str] = None):
+#     self.user = user
+#     self.start = start.astimezone(ZoneInfo("UTC"))
+#     self.end = end.astimezone(ZoneInfo("UTC"))
+#     self.recurrence = recurrence
+# Ensures all times are in UTC for consistency.
+
+# recurrence can be "daily", "weekly", "monthly" or None.
+
+#     if self.start >= self.end:
+#         raise ValueError("Start time must be before end time")
+# Raises an error if the start time is not before the end time.
+
+# __repr__ Method
+# def __repr__(self):
+#     return f"<Event {self.user}: {self.start} to {self.end} ({self.recurrence})>"
+# Provides a string representation of the event for easy debugging or printing.
+
+# Recurrence Generator
+# def generate_occurrences(self, until: datetime) -> List['Event']:
+# Returns individual instances of a recurring event (e.g., daily for 3 days = 3 Event objects).
+
+#     while current_start <= until:
+#         ...
+#         current_start += delta
+#         current_end += delta
+# Each recurrence is spaced by a fixed interval (daily = +1 day, weekly = +7 days).
+
+# Stops once the next event would occur after the until date.
+
+# 🔹4. Scheduler Class
+# class Scheduler:
+# 📌 Purpose:
+# Manages all event scheduling operations — add, check for overlap, query events.
+
+# __init__ Method
+# def __init__(self):
+#     self.events: Dict[str, List[Event]] = {}
+#     self.lock = threading.Lock()
+# Stores all events in a dictionary: user → sorted list of Event.
+
+# threading.Lock() ensures safe concurrent access to self.events.
+
+# Timezone Converter
+# def _convert_to_utc(self, dt_str: str, tz: str) -> datetime:
+#     return datetime.fromisoformat(dt_str).replace(tzinfo=ZoneInfo(tz)).astimezone(ZoneInfo("UTC"))
+# Converts a local timestamp string into a UTC datetime object.
+
+# Required to support users from different time zones.
+
+# Overlap Checker
+# def _has_overlap(self, user_events: List[Event], new_event: Event) -> bool:
+# Checks if new_event conflicts with any existing events for that user.
+
+#     if event.start < new_event.end and new_event.start < event.end
+# This is the standard interval overlap condition.
+
+# Add Event
+# def add_event(self, user: str, start: str, end: str, tz: str = "UTC", recurrence: Optional[str] = None):
+# Takes in string-based times and user timezone.
+
+# Converts to UTC, checks for overlap, and inserts the event.
+
+#     if self._has_overlap(self.events[user], new_event):
+#         raise OverlapError(...)
+# Raises if the new event overlaps with any existing ones.
+
+#     insort(self.events[user], new_event, key=lambda e: e.start)
+# Efficiently inserts the event in the list in sorted order by start time.
+
+# Query Events
+# def query_events(self, user: str, start: str, end: str) -> List[Event]:
+# Queries all events (recurring or not) that overlap with a given time window.
+
+# start_dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+# Converts input string into a timezone-aware datetime.
+
+
+# if event.recurrence:
+#     instances = event.generate_occurrences(end_dt)
+# If the event recurs, generate all valid instances up to the end date.
+
+
+# if inst.end > start_dt and inst.start < end_dt:
+#     result.append(inst)
+# Only include events that overlap with the time range.
+
+
+
+
+
+
+
+
+
+
+
+# 🔹5. Example Usage
+
+# if __name__ == "__main__":
+# 1️⃣ Add a one-time event
+# scheduler.add_event("user1", "2025-05-14T09:00:00", "2025-05-14T10:00:00", tz="Asia/Kathmandu")
+
+
+# 2️⃣ Try to add overlapping event — should raise
+# try:
+#     scheduler.add_event("user1", "2025-05-14T09:30:00", "2025-05-14T10:30:00", tz="Asia/Kathmandu")
+
+
+# 3️⃣ Add a recurring event
+# scheduler.add_event("user2", "2025-05-14T09:00:00", "2025-05-14T10:00:00", recurrence="daily")
+
+
+# 4️⃣ Query all user2 events within 3-day window
+# results = scheduler.query_events("user2", "2025-05-14T00:00:00Z", "2025-05-17T00:00:00Z")
+
+# 🧩 Key Concepts Demonstrated
+# Concept	                Where It's Used
+# Timezones	                ZoneInfo, _convert_to_utc
+# Datetime handling	        Event, Scheduler
+# Thread safety	            with self.lock:
+# Custom errors	            OverlapError
+# Efficient                 sorting	insort()
+# Recursion-like behavior	generate_occurrences()
+# Data structures	        Dict[str, List[Event]]
+

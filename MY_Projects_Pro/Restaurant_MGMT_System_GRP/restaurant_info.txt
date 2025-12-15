@@ -1,0 +1,22 @@
+Delicious Restaurant
+Location: Kuala Lumpur, Malaysia
+
+About Us:
+Delicious Restaurant is a premier dining destination in Kuala Lumpur, offering a comfortable and delightful experience for food lovers. Our restaurant specializes in serving a diverse range of cuisines, ensuring that every customer finds something to enjoy. With a warm ambiance and excellent customer service, we aim to provide an unforgettable dining experience.
+
+Features of Delicious Restaurant:
+- Diverse Menu Selection: Customers can choose from a variety of cuisines, including Malaysian, Chinese, Indian, Western, and more.
+- Comfortable Dining Experience: Our restaurant is designed to provide a cozy and welcoming atmosphere.
+- Efficient Ordering System: Customers can conveniently browse the menu and place orders efficiently.
+- High-Quality Ingredients: We prioritize fresh and high-quality ingredients to maintain the best taste and nutrition.
+- Friendly Customer Service: Our staff is dedicated to ensuring every customer has a pleasant experience.
+
+System Overview:
+To streamline restaurant operations, we are developing a Restaurant Management System with the following key functionalities:
+- Menu Management: Add, update, and categorize menu items based on different cuisines.
+- Order Processing: Allow customers to place orders quickly, reducing waiting times.
+- Table Reservations: Customers can reserve tables in advance.
+- Billing and Payments: Generate bills and support multiple payment methods.
+- Customer Feedback System: Collect and analyze feedback to improve our services.
+
+Our goal is to integrate technology to enhance efficiency while maintaining the quality and hospitality that our customers expect. Delicious Restaurant welcomes everyone to enjoy a perfect blend of flavors and culture in the heart of Kuala Lumpur.

@@ -1,0 +1,23 @@
+1,Cheeseburger,10
+2,Soup,4
+3,French Fries,5
+4,Onion Rings,6
+5,Hot Dog,4
+6,Fish Sandwich,9
+7,Chicken Nuggets,7
+8,Veggie Burger,10
+9,chicken chilli,6
+10,Pizza Slice,2
+11,Caesar Salad,7
+12,Milkshake,5
+13,Soft Drink,2
+14,Iced Tea,3
+15,Mozzarella Sticks,6
+16,Buffalo Wings,8
+17,Quesadilla,7
+18,Chili Cheese Fries,5
+19,Poutine,8
+20,Sausage,5
+21,Thukpa,6
+22,Buff Chilli,9
+23,Chutney,2

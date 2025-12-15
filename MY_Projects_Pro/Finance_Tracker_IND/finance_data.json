@@ -1,0 +1,11 @@
+{
+    "income": [
+        {
+            "amount": 45000.0,
+            "category": "bonus",
+            "description": "saving",
+            "date": "2025-04-24 18:57:31"
+        }
+    ],
+    "expenses": []
+}

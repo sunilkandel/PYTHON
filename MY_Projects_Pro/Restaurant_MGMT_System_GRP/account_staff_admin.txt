@@ -1,0 +1,8 @@
+Ujwal,12345678,Admin
+Sunil123,12345678,Manager
+aashish,aashish123456,Manager
+Rupesh,12345678,Chef
+Rupesh1234,12345678,Chef
+Manager1234,12345678,Manager
+Aashish Raj,12345678,Manager
+durgesh,herekoherei,manager

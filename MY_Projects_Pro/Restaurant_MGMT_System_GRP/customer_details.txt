@@ -1,0 +1,23 @@
+==================================================
+=============== CUSTOMER DETAILS ===============
+==================================================
+Username: Ujwal
+Customer ID: C1
+Password: 12345678
+Address: Hell
+Phone Number: 973845389
+==================================================
+
+Username: Rupesh
+Customer ID: C2
+Password: 12345678
+Address: Zero
+Phone Number: 987773738378
+==================================================
+
+Username: Sunil Kandel
+Customer ID: C3
+Password: 123456789
+Address: Zero
+Phone Number: 1234567890
+==================================================
