@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+
+isRunning = True
+maxNumber = float("-inf")
+minNumber = float("inf")
+
+
+while isRunning:
+    number = int(input("Enter a number (0 to quit): "))
+
+    if number == 0:
+        isRunning = False
+        continue
+
+    if number > maxNumber:
+        maxNumber = number;
+        print("New largest number is", maxNumber)
+
+    if number < minNumber:
+        minNumber = number
+        print("New smallest number is", minNumber)
+
+print("The smallest number is", minNumber)
+print("The largest number is", maxNumber)
+
+
+
+
+
